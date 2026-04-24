@@ -38,6 +38,7 @@ describe('TrackCard', () => {
     const link = screen.getByRole('link')
     expect(link).toHaveAttribute('href', 'https://open.spotify.com/track/1')
     expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
   it('joins multiple artist names with a comma', () => {
@@ -47,5 +48,18 @@ describe('TrackCard', () => {
     }
     render(<TrackCard track={multi} />)
     expect(screen.getByText('Artist A, Artist B')).toBeInTheDocument()
+  })
+
+  it('falls back to images[0] when images[1] is absent', () => {
+    const single = {
+      ...mockTrack,
+      album: {
+        ...mockTrack.album,
+        images: [{ url: 'https://i.scdn.co/image/only', width: 640, height: 640 }],
+      },
+    }
+    render(<TrackCard track={single} />)
+    const img = screen.getByRole('img')
+    expect(img).toHaveAttribute('src', expect.stringContaining('only'))
   })
 })

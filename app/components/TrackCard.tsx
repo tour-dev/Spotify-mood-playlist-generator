@@ -19,6 +19,7 @@ export function TrackCard({ track }: { track: SpotifyTrack }) {
           alt={track.album.name}
           width={56}
           height={56}
+          sizes="56px"
           className="rounded-lg shrink-0"
         />
       )}
