@@ -84,7 +84,7 @@ describe('POST /api/spotify/recommendations', () => {
         new Response(JSON.stringify({ access_token: 'tok', token_type: 'Bearer' }), { status: 200 })
       )
       .mockResolvedValueOnce(
-        new Response(JSON.stringify({ tracks: [mockTrack] }), { status: 200 })
+        new Response(JSON.stringify({ tracks: { items: [mockTrack] } }), { status: 200 })
       )
     const res = await POST(makeRequest({ mood: '😊', genres: ['pop', 'jazz'] }))
     expect(res.status).toBe(200)
@@ -105,7 +105,7 @@ describe('POST /api/spotify/recommendations', () => {
     expect(body.error).toBe('invalid_request')
   })
 
-  it('uses mood defaultGenre as seed when no genres selected', async () => {
+  it('uses mood defaultGenre when no genres selected', async () => {
     let capturedUrl = ''
     jest.spyOn(global, 'fetch')
       .mockResolvedValueOnce(
@@ -113,9 +113,10 @@ describe('POST /api/spotify/recommendations', () => {
       )
       .mockImplementationOnce(async (url: RequestInfo | URL) => {
         capturedUrl = url.toString()
-        return new Response(JSON.stringify({ tracks: [mockTrack] }), { status: 200 })
+        return new Response(JSON.stringify({ tracks: { items: [mockTrack] } }), { status: 200 })
       })
     await POST(makeRequest({ mood: '😊', genres: [] }))
-    expect(capturedUrl).toContain('seed_genres=pop')
+    expect(capturedUrl).toContain('/v1/search')
+    expect(capturedUrl).toContain('pop')
   })
 })

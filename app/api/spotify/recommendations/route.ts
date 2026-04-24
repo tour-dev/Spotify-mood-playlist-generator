@@ -40,15 +40,14 @@ export async function POST(request: Request) {
   const { access_token } = await tokenRes.json()
   const seedGenres: string[] = genres?.length > 0 ? genres.slice(0, 2) : [moodEntry.defaultGenre]
 
+  const query = `${moodEntry.label.toLowerCase()} ${seedGenres.join(' ')}`
   const params = new URLSearchParams({
-    seed_genres: seedGenres.join(','),
-    target_valence: String(moodEntry.valence),
-    target_energy: String(moodEntry.energy),
-    target_tempo: String(moodEntry.tempo),
+    q: query,
+    type: 'track',
     limit: '20',
   })
 
-  const recRes = await fetch(`https://api.spotify.com/v1/recommendations?${params}`, {
+  const recRes = await fetch(`https://api.spotify.com/v1/search?${params}`, {
     headers: { Authorization: `Bearer ${access_token}` },
   })
 
@@ -57,5 +56,5 @@ export async function POST(request: Request) {
   }
 
   const { tracks } = await recRes.json()
-  return NextResponse.json({ tracks })
+  return NextResponse.json({ tracks: tracks.items })
 }
