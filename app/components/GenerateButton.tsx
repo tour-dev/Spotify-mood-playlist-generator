@@ -9,6 +9,7 @@ interface Props {
 export function GenerateButton({ disabled, loading, onClick }: Props) {
   return (
     <button
+      type="button"
       onClick={onClick}
       disabled={disabled || loading}
       className="w-full py-4 rounded-2xl font-bold text-lg transition-all bg-white text-[#6C63FF] disabled:opacity-40 disabled:cursor-not-allowed hover:scale-[1.02] active:scale-[0.98] shadow-lg"

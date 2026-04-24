@@ -1,3 +1,4 @@
+'use client'
 import { TrackCard } from './TrackCard'
 import type { SpotifyTrack } from '@/lib/types'
 

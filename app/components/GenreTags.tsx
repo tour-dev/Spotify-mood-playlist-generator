@@ -19,7 +19,7 @@ export function GenreTags({ selected, onToggle }: Props) {
           return (
             <button
               key={genre}
-              onClick={() => !isDisabled && onToggle(genre)}
+              onClick={() => onToggle(genre)}
               disabled={isDisabled}
               className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
                 isSelected
