@@ -6,7 +6,7 @@
 
 **Architecture:** A Next.js 14 App Router project where a `'use client'` page component manages state and POSTs to a Route Handler at `/api/spotify/recommendations`. The Route Handler fetches a Spotify client-credentials token server-side, calls the Spotify Recommendations API, and returns the track list. No database, no user auth.
 
-**Tech Stack:** Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Jest, React Testing Library
+**Tech Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Jest, React Testing Library
 
 ---
 
@@ -79,7 +79,7 @@ const createJestConfig = nextJest({ dir: './' })
 
 const config: Config = {
   testEnvironment: 'jsdom',
-  setupFilesAfterFramework: ['<rootDir>/jest.setup.ts'],
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1',
   },
