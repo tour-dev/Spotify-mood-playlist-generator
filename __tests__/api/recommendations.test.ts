@@ -93,6 +93,18 @@ describe('POST /api/spotify/recommendations', () => {
     expect(body.tracks[0].id).toBe('track1')
   })
 
+  it('returns 400 for an invalid request body', async () => {
+    const req = new Request('http://localhost/api/spotify/recommendations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: 'not-json',
+    })
+    const res = await POST(req)
+    expect(res.status).toBe(400)
+    const body = await res.json()
+    expect(body.error).toBe('invalid_request')
+  })
+
   it('uses mood defaultGenre as seed when no genres selected', async () => {
     let capturedUrl = ''
     jest.spyOn(global, 'fetch')

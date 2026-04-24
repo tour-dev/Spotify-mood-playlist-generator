@@ -9,7 +9,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'spotify_config_missing' }, { status: 500 })
   }
 
-  const { mood, genres } = await request.json()
+  let mood: string
+  let genres: string[]
+  try {
+    const body = await request.json()
+    mood = body.mood
+    genres = Array.isArray(body.genres) ? body.genres : []
+  } catch {
+    return NextResponse.json({ error: 'invalid_request' }, { status: 400 })
+  }
   const moodEntry = getMoodByEmoji(mood)
 
   if (!moodEntry) {
